@@ -1,0 +1,13 @@
+body {
+  background: #f8f9fa;
+}
+
+.grayscale-page {
+    filter: grayscale(100%);
+    pointer-events: none;
+}
+
+.grayscale-page .google-login-btn {
+    filter: none !important;
+    pointer-events: auto !important;
+}
