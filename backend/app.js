@@ -15,12 +15,17 @@ app.post("/api/suggest", async (req, res) => {
     if (!GOOGLE_API_KEY) return res.status(500).json({ error: "Google Gemini key not set on server." });
 
     try {
-        const prompt = `Provide a short motivational message (20-50 words) or a small productivity tip for this task:
-    Title: "${title}".
-    Description: "${description}".
-    Keep tone friendly and concise.`;
+        const prompt = `Generate a short response (20-50 words) for this task that follows one of these styles:
+        - A fun fact or motivational message related to the task name.
+        - A small productivity tip based on the type of task.
+        - A random, creative message to encourage task completion.
+        - Feel free to get creative and playful.
 
-        // ✅ Direct REST call to Gemini
+        Task Title: "${title}".
+        Task Description: "${description}".
+
+        Keep the tone friendly, positive, and concise.`;
+
         const response = await axios.post(
             `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GOOGLE_API_KEY}`,
             {

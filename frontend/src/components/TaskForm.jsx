@@ -21,7 +21,13 @@ function TaskForm({ onAdd, user }) {
             </div>
             <div className="mb-2">
                 <label className="form-label">Description</label>
-                <input className="form-control" value={description} onChange={e => setDescription(e.target.value)} placeholder="Optional description" />
+                <textarea
+                    className="form-control"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Optional description"
+                    rows={3}
+                />
             </div>
             <div className="d-flex justify-content-end">
                 <button className="btn btn-secondary me-2" type="button" onClick={() => { setTitle(""); setDescription(""); }}>Clear</button>
